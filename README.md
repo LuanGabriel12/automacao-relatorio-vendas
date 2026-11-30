@@ -2,7 +2,6 @@
 
 Solução modular em **Python**, **Pandas** e **Pytest** para automação do processamento de arquivos comerciais de vendas em formato brasileiro, com validação rigorosa de qualidade de dados, precisão monetária em `Decimal`, reconciliação matemática obrigatória (`11` verificações) e exportação pronta para consumo no Power BI.
 
-> **Aviso de escopo:** Este é um projeto **demonstrativo e educacional de portfólio**, desenvolvido em ambiente local sobre dados fictícios e sintéticos. Ele **não** foi utilizado por uma empresa real e **não** reivindica economia de tempo, redução de custos ou retorno financeiro.
 
 ---
 
@@ -51,7 +50,7 @@ Executando `python main.py` sobre os 3 CSVs originais preservados em `dados/entr
 ## 3. Arquitetura e Fluxo de Processamento
 
 ```mermaid
-flowchart LR
+flowchart TD
     IN[("dados/entrada/\nMúltiplos CSVs BR (';', ',')")]
     CFG["src/config.py\nCaminhos · Colunas · Status"]
 
@@ -169,7 +168,6 @@ Ambiente: Windows 11 Pro (`10.0.26300`), AMD Ryzen 7 5800X3D, 31,92 GB RAM, Pyth
 | 10.000 linhas | 9.500 | 500 | APROVADA (`11/11`) | 0.2116 s | 0.3214 s |
 | 100.000 linhas | 95.000 | 5.000 | APROVADA (`11/11`) | 1.6686 s | 2.8463 s |
 
-*(Tempos efetivamente medidos para observar comportamento funcional em diferentes escalas — não constituem benchmark industrial.)*
 
 ---
 
@@ -227,8 +225,8 @@ automacao-relatorio-vendas/
 ├── scripts/
 │   └── benchmark_volumes.py             # Teste de volumes sintéticos (1k / 10k / 100k)
 ├── tests/                               # 46 testes automatizados em Pytest
-├── legacy/v1/                           # Cópia preservada do `main.py` original da V1
-├── docs/                                # Documentação de engenharia, guia de estudo e 20 desafios
+├── legacy/v1/                           # Código e documentação originais da V1
+├── docs/                                # Documentação de arquitetura, dados e regras
 ├── README.md
 ├── requirements.txt
 ├── .gitattributes                       # Preservação canônica de terminação LF
@@ -252,13 +250,6 @@ automacao-relatorio-vendas/
 2. **Premissa de unicidade global de `Pedido`:** assume-se que um mesmo código de pedido não é reutilizado entre lojas ou datas diferentes.
 3. **Sem cadastro mestre ou dados de custo:** não valida erros de grafia em nomes de produtos/lojas contra uma tabela dimensão externa e não calcula lucro ou margem.
 4. **Processamento local em memória:** adequado para demonstração e lotes locais de até dezenas/centenas de milhares de registros, sem banco de dados, agendador ou processamento distribuído.
-
----
-
-## 10. Minha Contribuição e Assistência de IA
-
-- **Minha participação:** Desenvolvi originalmente a versão V1 deste projeto (`legacy/v1/main_v1.py` e `dados/entrada/`), definindo a rotina de leitura dos CSVs brasileiros, regras iniciais de validação e indicadores comerciais. Na evolução V2, defini os requisitos empresariais, as regras de conflito de cabeçalho, a política de alertas para `Pedido + Produto`, a exigência de `Decimal` direto a partir de strings normalizadas e as restrições de escopo compatíveis com meu estágio atual, autorizando explicitamente apenas o conjunto mínimo de recursos adicionais da biblioteca padrão, Pandas e Pytest.
-- **Assistência de IA:** Utilizei assistência de IA como mentoria técnica para auditar a V1, estruturar a arquitetura modular em `src/`, implementar a reconciliação matemática com tolerância zero, construir a suíte de 46 testes Pytest, executar a verificação de volumes sintéticos e elaborar os guias de estudo, desafios e notas de entrevista. Os conceitos novos ainda estão em consolidação e exigem prática para reconstrução autônoma.
 
 ---
 
