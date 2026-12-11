@@ -1,5 +1,9 @@
 # Sales Automation Engine V2
 
+**Quick overview (EN).** Local Python pipeline for validating and consolidating Brazilian-format sales CSVs. It traces rejected rows, uses Decimal for monetary values and exports Power BI-ready CSVs. All 11 reconciliation checks passed on the documented sample data.
+
+[Reconciliation report](reports/relatorio_reconciliacao.md) · [Execution summary](reports/resumo_execucao.json)
+
 Solução modular em **Python**, **Pandas** e **Pytest** para automação do processamento de arquivos comerciais de vendas em formato brasileiro, com validação rigorosa de qualidade de dados, precisão monetária em `Decimal`, reconciliação matemática obrigatória (`11` verificações) e exportação pronta para consumo no Power BI.
 
 
